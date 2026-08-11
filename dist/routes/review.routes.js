@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.reviewRoutes = void 0;
+const express_1 = require("express");
+const review_controller_1 = require("../services/review/review.controller");
+const review_validation_1 = require("../services/review/review.validation");
+const validateRequest_1 = require("../middlewares/validateRequest");
+const auth_1 = require("../middlewares/auth");
+const router = (0, express_1.Router)();
+router.post("/", auth_1.authenticate, (0, validateRequest_1.validateRequest)(review_validation_1.createReviewSchema), review_controller_1.reviewController.createReview);
+router.get("/", review_controller_1.reviewController.getReviewsForEvent);
+router.patch("/:id", auth_1.authenticate, (0, validateRequest_1.validateRequest)(review_validation_1.updateReviewSchema), review_controller_1.reviewController.updateReview);
+router.delete("/:id", auth_1.authenticate, review_controller_1.reviewController.softDeleteReview);
+exports.reviewRoutes = router;
